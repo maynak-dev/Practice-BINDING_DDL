@@ -1,0 +1,27 @@
+﻿@model BINDING_DDL.Models.StudentModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<form asp-controller="Home" asp-action="Index" method="post">
+<label class="form-label">Select Student Name:</label>
+<select class="form-control" asp-for="Id" asp-items="@(new SelectList(Model.StudentsList,"Value","Text"))">
+    <option value="">-- Select Student --</option>
+</select>
+<br />
+    <input type="submit" value="Submit" class="btn btn-success"/>
+</form>
+
+@{
+    if(ViewBag.StudentName != null)
+    {
+        <h2>Student Name: @ViewBag.StudentName</h2>
+        <h2>Student Gender: @ViewBag.StudentGender</h2>
+        <h2>Student Age: @ViewBag.Age</h2>
+        <h2>Student Standard: @ViewBag.Standard</h2>
+    }
+}
